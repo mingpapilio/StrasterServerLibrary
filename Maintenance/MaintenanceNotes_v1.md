@@ -18,9 +18,11 @@ sudo apt upgrade
 # In case of missing anything, you can also try 
 sudo apt-get update
 sudo apt-get upgrade
+
 # Clean up Jupyter trash
 # Source: https://stackoverflow.com/questions/63498851/how-to-free-up-disk-space-when-deleting-files-from-jupyter-notebook
 sudo rm -rf $HOME/.local/share/Trash/files
+
 # Reboot the machine
 sudo reboot
 ```
@@ -31,13 +33,13 @@ sudo nano /etc/motd
 # 'ctrl+ x' to exit, then press 'y' to save changes
 ```
 ## 1.3 Emergency
-```{bash eval=F}
+``` bash
 # Kill a process with sudo access
 sudo pkill PROCESS_ID
 ```
 
 ## 1.4 Password reset
-```{bash eval=F}
+``` bash
 # List all users
 awk -F: -v min="$(awk '/^UID_MIN/ {print $2}' /etc/login.defs)" \
 '$3 >= min && $3 < 65534 {printf "%-20s UID=%-6s HOME=%-25s SHELL=%s\n", $1, $3, $6, $7}' /etc/passwd
@@ -45,6 +47,23 @@ awk -F: -v min="$(awk '/^UID_MIN/ {print $2}' /etc/login.defs)" \
 # Reset password
 sudo passwd $USER
 ```
+
+## 1.5 Storage health check (fosterstorage only)
+```bash
+# Run routine health check
+sudo fosterstorage-health
+
+# Save a timestamped report for future comparison
+mkdir -p ~/health-reports
+sudo fosterstorage-health | tee ~/health-reports/health-$(date +%F_%H%M%S).txt
+```
+The script checks SMART health, disk temperatures, corrected and uncorrected errors, storage mounting, failed services and storage-related kernel warnings.
+
+- **OK:** No concerning indicators detected.
+- **WATCH:** Corrected errors; monitor changes over time.
+- **REVIEW:** Potential problems or incomplete diagnostic information.
+
+Run monthly and before/after major maintenance. RAID redundancy and controller cache health require separate checks via PERCCLI or iDRAC.
 
 # 2. Adding users
 ## 2.1 StrasterTower
