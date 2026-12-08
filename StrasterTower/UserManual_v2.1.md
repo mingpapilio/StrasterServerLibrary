@@ -110,9 +110,9 @@ ssh $USER@strastertower.path.ox.ac.uk
 Replace `$USER` with your username. After typing the password, you should be in the server.
 
 ### 2.1.3 Move to your personal folder
-After logging in, you should usually move to your personal folder on the 4 TB drive:
+After logging in, you should always move to the drives directory to avoid adding files to the system drive:
 ```bash
-cd /drives/4tb/$USER
+cd /drives
 ```
 __PLEASE ALWAYS REMEMBER__ to move to your intended working directory whenever you log on to the server.
 
