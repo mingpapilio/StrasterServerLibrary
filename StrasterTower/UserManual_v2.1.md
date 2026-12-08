@@ -170,7 +170,7 @@ The following commands show how to activate JupyterLab, assuming you start from 
 ssh $USER@strastertower.path.ox.ac.uk
 
 # Move to your intended working directory before launching JupyterLab
-cd /drives/4tb/$USER
+cd /drives
 
 # Launch JupyterLab on your preferred port
 # Please choose a favourite port between 8800 and 8900, and keep using it consistently
@@ -336,11 +336,18 @@ tmux new -s analysis
 # Inside tmux, run your program as usual
 python analysis.py
 
+# You can detach the session to keep it running
+tmux detach 
+# If it is running something live, then use Ctrl+B then D
+
+# To resume the previous session
+tmux attach
+
 # When your work is finished, close the session
 exit
 ```
 
-If you need to disconnect **while your program is still running**, press **Ctrl+B, then D** to detach without interrupting the session. You can later reconnect via SSH and resume your work:
+If you need to check which session to resume:
 
 ```bash
 # List your sessions
@@ -454,12 +461,11 @@ The following commands run on **StrasterTower**, after you connect through SSH. 
 
 ```bash
 # On StrasterTower
-cd /drives/4tb/$USER
+cd /drives
 
-# Activate your environment if necessary
-# conda activate your_environment
+# Activate your environment if necessary (conda activate environment)
 
-jupyter lab --no-browser --ip=127.0.0.1 --port=8888
+jupyter lab --port=8888
 ```
 
 The terminal will display a local URL containing an access token. Keep JupyterLab running, then follow [Section 5.2](#52-ssh-connections-for-jupyterlab-and-monitorix) to open it from your own computer. Stop JupyterLab with **Ctrl+C** when finished. For screenshots and more detail, see [Section 4.1](#41-testing-jupyterlab).
@@ -470,14 +476,14 @@ Open a **new terminal on your own computer**, not on StrasterTower. Use SSH port
 
 ```bash
 # JupyterLab tunnel (on your local computer)
-ssh -N -L 8888:127.0.0.1:8888 $USER@strastertower.path.ox.ac.uk
+ssh -N -L 8888:localhost:8888 $USER@strastertower.path.ox.ac.uk
 ```
 
 If you also want to view Monitorix:
 
 ```bash
 # Monitorix tunnel (on your local computer)
-ssh -N -L 8080:127.0.0.1:8080 $USER@strastertower.path.ox.ac.uk
+ssh -N -L 8080:localhost:8080 $USER@strastertower.path.ox.ac.uk
 ```
 
 Replace `$USER` with your server username. In your local browser, open:
@@ -494,7 +500,7 @@ A simple way to run multiple independent programs is to open a tmux session and 
 Start tmux in your working directory:
 
 ```bash
-cd /drives/4tb/$USER
+cd /drives/$YourAnalysisDirectory
 
 tmux new -s parallel
 ```
