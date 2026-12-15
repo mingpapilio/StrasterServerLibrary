@@ -3,7 +3,7 @@
 | Field | Details |
 |---|---|
 | Author | Ming Liu |
-| Last updated | ![Last updated](https://img.shields.io/github/last-commit/username/server-guide/main?path=FosterStorage.md&label=updated&color=blue) |
+| Last updated | ![Last updated](https://img.shields.io/github/last-commit/mingpapilio/StrasterServerLibrary/main?path=FosterStorage%2FUserManual_v1.md&label=updated&color=blue) |
 | Version | 1.1 |
 | Scope | User guide for accessing and using FosterStorage |
 
