@@ -4,7 +4,7 @@
 | Field | Details |
 |---|---|
 | Author | Ming Liu|
-| Last updated | 28 Oct 2026 |
+| Last updated | ![Last updated](https://img.shields.io/github/last-commit/mingpapilio/StrasterServerLibrary/main?path=StrasterTower%2FUserManual_v2.1.md&label=updated&color=blue) |
 | Version | 2.1.1 |
 | Scope | User guide for accessing and using StrasterTower |
 
