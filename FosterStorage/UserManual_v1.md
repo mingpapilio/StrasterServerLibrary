@@ -2,9 +2,9 @@
 
 | Field | Details |
 |---|---|
-| Author | Ming Liu|
-| Last updated | 14 May 2026 |
-| Version | 1.0 |
+| Author | Ming Liu |
+| Last updated | ![Last updated](https://img.shields.io/github/last-commit/USERNAME/REPOSITORY/main?path=README.md&label=updated&color=blue) |
+| Version | 1.1 |
 | Scope | User guide for accessing and using FosterStorage |
 
 ---
@@ -30,8 +30,8 @@ The intended access route to FosterStorage is:
 
 ```text
 Personal computer
-  → SSH tunnel through StrasterTower
-  → FosterStorage Samba share
+  - SSH tunnel through StrasterTower
+  - FosterStorage Samba share
 ```
 
 ## 2. Folder structure on FosterStorage
@@ -69,12 +69,12 @@ Replace `$USER` with your StrasterTower username.
 ssh -N -f -o ExitOnForwardFailure=yes -L 1445:192.168.50.10:445 $USER@strastertower.path.ox.ac.uk
 ```
 
-Optional: Check whether the tunnel is running. (Expected result: an ssh process listening on localhost:1445.)
+Optional check: we expect an ssh process listening on localhost:1445.
 ```bash
 lsof -iTCP:1445 -sTCP:LISTEN
 ```
 
-After the tunnel is open, the user connects their file browser to:
+Once the SSH is established, open your `Internet Browser` with a new tab and type:
 
 ```bash
 smb://localhost:1445/FosterStorage
